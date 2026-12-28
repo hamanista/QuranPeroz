@@ -3,24 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>قورئانی پیرۆز - Quran App</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="قورئانی پیرۆز بە دەقی عەرەبی، وەرگێڕانی کوردی و گوێگرتن بە چوار قاری">
+    <meta name="theme-color" content="#07110f">
+    <title>قورئانی پیرۆز</title>
+
     <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#064e3b">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
         <div class="logo">
-            <i class="fas fa-quran" style="font-size: 2rem; color: var(--secondary);"></i>
+            <i class="fas fa-quran"></i>
             <h1>قورئانی پیرۆز</h1>
         </div>
-        <div class="header-actions" style="display: flex; gap: 10px; align-items: center;">
+
+        <div class="header-actions">
             <div class="search-container">
                 <i class="fas fa-search"></i>
                 <input type="text" id="surah-search" placeholder="گەڕان...">
             </div>
-            <select id="reciter-select" class="glass" style="padding: 10px; border-radius: 20px; color: white; border: 1px solid var(--glass-border); background: var(--bg-card); cursor: pointer;">
+
+            <select id="reciter-select" aria-label="هەڵبژاردنی قاری">
                 <option value="ar.alafasy">میشاری ڕاشد ئەلعەفاسی</option>
                 <option value="ar.abdulsamad">عبدالباسط عبدالصمد</option>
                 <option value="ar.abdurrahmaansudais">عبدالرحمن السدیس</option>
@@ -30,45 +35,48 @@
     </header>
 
     <main>
-        <!-- Surah Grid View -->
-        <div id="home-view">
+        <!-- Surah grid -->
+        <section id="home-view">
             <div class="surah-grid" id="surah-list">
-                <!-- Surahs will be injected here -->
                 <div class="loading">کەمێک چاوەڕوان بە...</div>
             </div>
-        </div>
+        </section>
 
-        <!-- Reader View -->
-        <div id="reader-view">
+        <!-- Reader -->
+        <section id="reader-view">
             <button class="back-btn" id="back-btn">
-                <i class="fas fa-arrow-right"></i> گەڕانەوە
+                <i class="fas fa-arrow-right"></i>
+                گەڕانەوە
             </button>
+
             <div class="reader-header">
                 <h2 id="current-surah-name" class="surah-arabic"></h2>
                 <p id="current-surah-info" class="surah-stats"></p>
-                <div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                <div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
             </div>
-            <div class="ayah-container" id="ayah-list">
-                <!-- Ayahs will be injected here -->
-            </div>
-        </div>
+
+            <div class="ayah-container" id="ayah-list"></div>
+        </section>
     </main>
 
-    <!-- Audio Player -->
+    <!-- Audio player -->
     <div class="audio-player-fixed" id="audio-player">
         <div class="player-info">
-            <span id="player-surah-name" style="font-weight: 700; color: var(--secondary);"></span>
-            <span id="player-ayah-info" style="font-size: 0.8rem; color: var(--text-main);"></span>
+            <span id="player-surah-name"></span>
+            <span id="player-ayah-info"></span>
         </div>
+
         <div class="player-controls">
-            <button class="play-pause-btn" id="play-btn">
+            <button class="play-pause-btn" id="play-btn" aria-label="پەخشکردن یان وەستاندن">
                 <i class="fas fa-play"></i>
             </button>
-            <audio id="main-audio"></audio>
         </div>
-        <button class="action-btn" id="close-player-btn" style="color: white;">
+
+        <button class="action-btn" id="close-player-btn" aria-label="داخستنی پەخشکەر">
             <i class="fas fa-times"></i>
         </button>
+
+        <audio id="main-audio" preload="none"></audio>
     </div>
 
     <script src="script.js"></script>
@@ -76,8 +84,7 @@
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('sw.js')
-                    .then(reg => console.log('Service Worker Registered'))
-                    .catch(err => console.log('Service Worker Failed', err));
+                    .catch(err => console.error('Service Worker failed:', err));
             });
         }
     </script>
