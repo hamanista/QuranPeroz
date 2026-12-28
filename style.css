@@ -508,3 +508,43 @@ select:focus-visible {
         scroll-behavior: auto !important;
     }
 }
+.prayer-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(15, 95, 74, 0.12);
+}
+
+.prayer-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 90px;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+.prayer-item span {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.prayer-item strong {
+    font-size: 1.15rem;
+    color: var(--gold-light);
+    direction: ltr;
+}
+
+@media (max-width: 768px) {
+    .prayer-bar {
+        padding: 0.75rem 1rem;
+    }
+    .prayer-item {
+        min-width: 0;
+        flex: 1 1 28%;
+    }
+}
