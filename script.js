@@ -9,7 +9,44 @@ const playBtn = document.getElementById('play-btn');
 const backBtn = document.getElementById('back-btn');
 const closePlayerBtn = document.getElementById('close-player-btn');
 const reciterSelect = document.getElementById('reciter-select');
+const prayerEl = document.getElementById('prayer-times');
 
+const PRAYER_NAMES = {
+    Fajr: 'بەیانی',
+    Sunrise: 'هەڵهاتنی خۆر',
+    Dhuhr: 'نیوەڕۆ',
+    Asr: 'عەسر',
+    Maghrib: 'ئێوارە',
+    Isha: 'خەوتنان'
+};
+
+async function loadPrayerTimes() {
+    try {
+        const res = await fetch(
+            'https://api.aladhan.com/v1/timingsByCity?city=Baghdad&country=Iraq&method=3'
+        );
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const { data } = await res.json();
+        renderPrayerTimes(data.timings);
+    } catch (error) {
+        console.error('Error loading prayer times:', error);
+        prayerEl.style.display = 'none';
+    }
+}
+
+function renderPrayerTimes(timings) {
+    prayerEl.innerHTML = Object.entries(PRAYER_NAMES)
+        .map(([key, label]) => {
+            // API وەک "05:12 (+03)" دەینێرێت، تەنها کاتەکەمان دەوێت
+            const time = timings[key].split(' ')[0];
+            return `
+                <div class="prayer-item">
+                    <span>${label}</span>
+                    <strong>${time}</strong>
+                </div>`;
+        })
+        .join('');
+}
 let allSurahs = [];
 let currentSurahId = null;
 let currentReciter = 'ar.alafasy';
