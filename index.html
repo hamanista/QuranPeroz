@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قورئانی پیرۆز - Quran App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#064e3b">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <i class="fas fa-quran" style="font-size: 2rem; color: var(--secondary);"></i>
+            <h1>قورئانی پیرۆز</h1>
+        </div>
+        <div class="header-actions" style="display: flex; gap: 10px; align-items: center;">
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="surah-search" placeholder="گەڕان...">
+            </div>
+            <select id="reciter-select" class="glass" style="padding: 10px; border-radius: 20px; color: white; border: 1px solid var(--glass-border); background: var(--bg-card); cursor: pointer;">
+                <option value="ar.alafasy">میشاری ڕاشد ئەلعەفاسی</option>
+                <option value="ar.abdulsamad">عبدالباسط عبدالصمد</option>
+                <option value="ar.abdurrahmaansudais">عبدالرحمن السدیس</option>
+                <option value="ar.mahermuaiqly">ماهر المعیقلي</option>
+            </select>
+        </div>
+    </header>
+
+    <main>
+        <!-- Surah Grid View -->
+        <div id="home-view">
+            <div class="surah-grid" id="surah-list">
+                <!-- Surahs will be injected here -->
+                <div class="loading">کەمێک چاوەڕوان بە...</div>
+            </div>
+        </div>
+
+        <!-- Reader View -->
+        <div id="reader-view">
+            <button class="back-btn" id="back-btn">
+                <i class="fas fa-arrow-right"></i> گەڕانەوە
+            </button>
+            <div class="reader-header">
+                <h2 id="current-surah-name" class="surah-arabic"></h2>
+                <p id="current-surah-info" class="surah-stats"></p>
+                <div class="bismillah" id="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            </div>
+            <div class="ayah-container" id="ayah-list">
+                <!-- Ayahs will be injected here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Audio Player -->
+    <div class="audio-player-fixed" id="audio-player">
+        <div class="player-info">
+            <span id="player-surah-name" style="font-weight: 700; color: var(--secondary);"></span>
+            <span id="player-ayah-info" style="font-size: 0.8rem; color: var(--text-main);"></span>
+        </div>
+        <div class="player-controls">
+            <button class="play-pause-btn" id="play-btn">
+                <i class="fas fa-play"></i>
+            </button>
+            <audio id="main-audio"></audio>
+        </div>
+        <button class="action-btn" id="close-player-btn" style="color: white;">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('Service Worker Registered'))
+                    .catch(err => console.log('Service Worker Failed', err));
+            });
+        }
+    </script>
+</body>
+</html>
